@@ -245,8 +245,33 @@ function initChrome() {
   }
 }
 
+// ---- Google Ads: зв'язок заявки з кліком по рекламі ----
+// Запам'ятовуємо gclid з посилання реклами (живе 90 днів), щоб додати до заявки.
+function saveGclid() {
+  try {
+    var m = location.search.match(/[?&]gclid=([^&#]+)/);
+    if (m) localStorage.setItem('feya_gclid', JSON.stringify({ v: decodeURIComponent(m[1]), t: Date.now() }));
+  } catch (e) {}
+}
+function getGclid() {
+  try {
+    var o = JSON.parse(localStorage.getItem('feya_gclid') || 'null');
+    if (o && Date.now() - o.t < 90 * 864e5) return o.v;
+  } catch (e) {}
+  return '';
+}
+// +38 (050) 374-10-52 -> +380503741052
+function phoneE164(v) {
+  var d = String(v || '').replace(/\D/g, '');
+  return d ? '+' + d : '';
+}
+// Передаємо телефон на сторінку «Дякуємо» (там спрацьовує конверсія).
+function markLead(phone) {
+  try { sessionStorage.setItem('feya_lead', JSON.stringify({ phone: phoneE164(phone), t: Date.now() })); } catch (e) {}
+}
+
 async function sendToSheet(data) {
-  var payload = Object.assign({}, data, { page: location.pathname.split('/').pop() || 'index.html', ts: new Date(Date.now() + 3 * 3600000).toISOString().replace('T', ' ').slice(0, 19) });
+  var payload = Object.assign({}, data, { page: location.pathname.split('/').pop() || 'index.html', ts: new Date(Date.now() + 3 * 3600000).toISOString().replace('T', ' ').slice(0, 19), gclid: getGclid(), phone_e164: phoneE164(data.phone) });
   if (!FORM_ENDPOINT) { console.log('[ДЕМО] Заявка (endpoint не налаштовано):', payload); return true; }
   try {
     await fetch(FORM_ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
@@ -276,6 +301,7 @@ function initForms() {
       var btn = form.querySelector('[type=submit]');
       if (btn) { btn.disabled = true; btn.textContent = 'Відправляємо…'; }
       await sendToSheet(fd);
+      markLead(fd.phone);
       window.location.href = THANKS_URL;
     });
   });
@@ -345,6 +371,7 @@ function initQuiz() {
       var btn = form.querySelector('[type=submit]');
       if (btn) { btn.disabled = true; btn.textContent = 'Відправляємо…'; }
       await sendToSheet(data);
+      markLead(data.phone);
       window.location.href = THANKS_URL;
     });
   }
@@ -564,6 +591,7 @@ function initReviews() {
 }
 
 document.addEventListener('DOMContentLoaded', function () {
+  saveGclid();
   injectPartials();
   initChrome();
   initHeaderScroll();
