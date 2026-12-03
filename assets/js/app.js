@@ -23,16 +23,16 @@ var IC = {
 var HEADER_HTML = `
 <header class="site-header" id="siteHeader">
   <div class="hdr-inner">
-    <a class="brand" href="index.html">
+    <a class="brand" href="/">
       <img class="brand__logo" src="assets/img/Головний%20логотип.png" alt="ФЕЯ ЧИСТОТИ" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
       <span class="brand__fallback">Ф</span>
     </a>
     <nav class="hdr-nav" id="navLinks">
-      <a class="hn" href="index.html#poslugy">Послуги</a>
-      <a class="hn" href="index.html#garantiyi">Гарантії</a>
-      <a class="hn" href="index.html#ciny">Ціни</a>
-      <a class="hn" href="index.html#vidhuky">Відгуки</a>
-      <a class="hn" href="kontakty.html">Контакти</a>
+      <a class="hn" href="/#poslugy">Послуги</a>
+      <a class="hn" href="/#garantiyi">Гарантії</a>
+      <a class="hn" href="/#ciny">Ціни</a>
+      <a class="hn" href="/#vidhuky">Відгуки</a>
+      <a class="hn" href="/kontakty">Контакти</a>
       <div class="mob-nav-footer">
         <a class="hsoc" href="https://instagram.com/feya_chistoty_cv_new" target="_blank" rel="noopener" aria-label="Instagram"><i class="ic">`+IC.ig+`</i></a>
         <a class="hsoc" href="#" aria-label="Telegram"><i class="ic">`+IC.tg+`</i></a>
@@ -53,7 +53,7 @@ var FOOTER_HTML = `
   <div class="container">
     <div class="footer__top">
       <div class="footer__brand">
-        <a class="footer__logo" href="index.html">
+        <a class="footer__logo" href="/">
           <img src="assets/img/Головний%20логотип.png" alt="ФЕЯ ЧИСТОТИ" class="footer__logo-img">
         </a>
         <p class="footer__desc">Більше 13 років на ринку. Сертифікована хімія, фінансова відповідальність за майно, гарантія на прибирання.</p>
@@ -67,23 +67,23 @@ var FOOTER_HTML = `
         <div>
           <h4>Послуги</h4>
           <ul>
-            <li><a href="generalne.html">Генеральне прибирання</a></li>
-            <li><a href="regulyarne.html">Регулярне прибирання</a></li>
-            <li><a href="pislya-remontu.html">Після ремонту</a></li>
-            <li><a href="komerciyniy.html">Комерційний клінінг</a></li>
-            <li><a href="himchystka-mebliv.html">Хімчистка меблів</a></li>
-            <li><a href="myttya-vikon.html">Миття вікон</a></li>
-            <li><a href="himchystka-avto.html">Хімчистка авто</a></li>
+            <li><a href="/generalne">Генеральне прибирання</a></li>
+            <li><a href="/regulyarne">Регулярне прибирання</a></li>
+            <li><a href="/pislya-remontu">Після ремонту</a></li>
+            <li><a href="/komerciyniy">Комерційний клінінг</a></li>
+            <li><a href="/himchystka-mebliv">Хімчистка меблів</a></li>
+            <li><a href="/myttya-vikon">Миття вікон</a></li>
+            <li><a href="/himchystka-avto">Хімчистка авто</a></li>
           </ul>
         </div>
         <div>
           <h4>Компанія</h4>
           <ul>
-            <li><a href="index.html#pro-nas">Про нас</a></li>
-            <li><a href="index.html#garantiyi">Гарантії</a></li>
-            <li><a href="ciny.html">Ціни</a></li>
-            <li><a href="blog.html">Блог</a></li>
-            <li><a href="kontakty.html">Контакти</a></li>
+            <li><a href="/#pro-nas">Про нас</a></li>
+            <li><a href="/#garantiyi">Гарантії</a></li>
+            <li><a href="/#ciny">Ціни</a></li>
+            <li><a href="/blog">Блог</a></li>
+            <li><a href="/kontakty">Контакти</a></li>
           </ul>
         </div>
         <div>
@@ -100,7 +100,7 @@ var FOOTER_HTML = `
     </div>
     <div class="footer__bottom">
       <span>© <span id="year"></span> ФЕЯ ЧИСТОТИ, Чернівці</span>
-      <span><a href="polityka.html">Політика конфіденційності</a> · <a href="umovy.html">Умови</a></span>
+      <span><a href="/polityka">Політика конфіденційності</a> · <a href="/umovy">Умови</a></span>
     </div>
   </div>
 </footer>`;
@@ -637,7 +637,7 @@ function initCookieBanner() {
   bar.className = 'cookie-bar';
   bar.innerHTML =
     '<p class="cookie-bar__text">Ми використовуємо cookie для коректної роботи сайту. ' +
-    '<a href="polityka.html">Політика конфіденційності</a></p>' +
+    '<a href="/polityka">Політика конфіденційності</a></p>' +
     '<button class="cookie-bar__btn" type="button">Зрозуміло</button>';
   document.body.appendChild(bar);
   requestAnimationFrame(function () {
